@@ -10,9 +10,7 @@ const settings = await getSiteSettings(locale);
 const here = localizedPath(locale, path);
 const helloAssoUrl = settings.helloAssoUrl;
 const logoAlt =
-  locale === "zh"
-    ? "聯合國教科文組織傳統文化基金會"
-    : "Traditional Culture Foundation at UNESCO";
+  locale === "zh" ? "傳統文化基金會" : "Traditional Culture Foundation";
 
 function isCurrentNav(href: string) {
   if (href.startsWith("http") || href.includes("#")) return false;

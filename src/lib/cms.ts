@@ -240,7 +240,7 @@ export async function getSiteSettings(locale: Locale = defaultLocale): Promise<R
 
   return {
     ...fallbackSiteSettings,
-    // Logo is always the versioned local SVG (see npm run build:logo).
+    // Logo is always the versioned local lockup (see scripts/process-lockup-logo.mjs).
     logo: fallbackSiteSettings.logo,
     name: data?.foundationName || data?.logoAlt || fallbackSiteSettings.name,
     email: data?.contactEmail || fallbackSiteSettings.email,

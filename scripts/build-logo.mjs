@@ -1,5 +1,7 @@
 /**
- * Regenerate public/assets/tcf-logo.svg (+ PNG fallback) from the Illustrator source:
+ * Legacy vector export from the Illustrator source. Header/footer lockup is
+ * public/assets/tcf-logo.png via scripts/process-lockup-logo.mjs — do not
+ * overwrite that PNG from this script.
  * - Export embedded PDF artboard via PyMuPDF (scripts/export-ai-logo.py)
  * - Recolor near-black text/emblem strokes to site bronze palette
  * - Bilingual vector art (English Baskerville + Chinese calligraphy paths)
@@ -21,8 +23,8 @@ const exportScript = resolve(root, "scripts/export-ai-logo.py");
 const rawSvgPath = resolve(root, "tmp-preview/tcf-logo-raw.svg");
 
 const svgOut = resolve(root, "public/assets/tcf-logo.svg");
-const pngOut = resolve(root, "public/assets/tcf-logo.png");
-const pngOutLegacy = resolve(root, "assets/tcf-logo.png");
+const pngOut = resolve(root, "public/assets/tcf-logo-from-ai.png");
+const pngOutLegacy = resolve(root, "assets/tcf-logo-from-ai.png");
 const svgOutLegacy = resolve(root, "assets/tcf-logo.svg");
 
 const BRONZE_TEXT = "#8c704e";
