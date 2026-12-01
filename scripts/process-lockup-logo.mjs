@@ -94,13 +94,51 @@ for (let y = 0; y < height; y++) {
   }
 }
 
-// Soft-erase dark fringe that now touches transparency (disc halo, JPEG crumbs).
-for (let pass = 0; pass < 2; pass++) {
+function luma(i) {
+  return 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
+}
+
+function touchesTransparent(x, y) {
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) return true;
+      if (pixels[(ny * width + nx) * 4 + 3] < 16) return true;
+    }
+  }
+  return false;
+}
+
+// Drop remaining canvas black on the disc rim / hole, then recolor carved
+// ink so the jade bi is bronze-on-ivory instead of black-on-ivory.
+const BRONZE_LINE = [122, 98, 72];
+const WORD_INK = [74, 55, 44];
+for (let y = 0; y < height; y++) {
+  for (let x = 0; x < width; x++) {
+    const i = (y * width + x) * 4;
+    if (pixels[i + 3] < 16) continue;
+    const yLuma = luma(i);
+    if (y < WORDMARK_Y && yLuma < 28 && touchesTransparent(x, y)) {
+      pixels[i + 3] = 0;
+      continue;
+    }
+    if (yLuma >= 48) continue;
+    const target = y < WORDMARK_Y ? BRONZE_LINE : WORD_INK;
+    const t = Math.min(1, (48 - yLuma) / 48);
+    pixels[i] = Math.round(pixels[i] * (1 - t) + target[0] * t);
+    pixels[i + 1] = Math.round(pixels[i + 1] * (1 - t) + target[1] * t);
+    pixels[i + 2] = Math.round(pixels[i + 2] * (1 - t) + target[2] * t);
+  }
+}
+
+for (let pass = 0; pass < 3; pass++) {
   const doomed = [];
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
-      if (pixels[i + 3] < 16 || dist2(i) > 90) continue;
+      if (pixels[i + 3] < 16 || luma(i) > 32) continue;
       let open = 0;
       for (let dy = -1; dy <= 1; dy++) {
         for (let dx = -1; dx <= 1; dx++) {
@@ -114,7 +152,7 @@ for (let pass = 0; pass < 2; pass++) {
           if (pixels[(ny * width + nx) * 4 + 3] < 16) open++;
         }
       }
-      if (open >= 4) doomed.push(i);
+      if (open >= 3) doomed.push(i);
     }
   }
   for (const i of doomed) pixels[i + 3] = 0;

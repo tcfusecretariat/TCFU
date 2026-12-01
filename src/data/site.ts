@@ -14,7 +14,7 @@ export const siteSettings = {
   name: "Traditional Culture Foundation at UNESCO",
   email: SECRETARIAT_EMAIL,
   helloAssoUrl: "https://www.helloasso.com/associations/traditional-culture-foundation-at-unesco",
-  logo: "/assets/tcf-logo.png?v=10",
+  logo: "/assets/tcf-logo.png?v=11",
   logoMark: "/assets/tcf-logo-mark.png",
   calligraphy: "/assets/calligraphy-qixin-black.png",
   heroArabicTagline: "/assets/hero-arabic-tagline.png",
