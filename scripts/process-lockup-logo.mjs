@@ -1,7 +1,7 @@
 /**
- * Build the header/footer lockup from the black-canvas JPEG:
- * gold jade disc (stencil — carved black is the canvas, so it becomes
- * transparent), dark English, gold Chinese.
+ * Header/footer lockup from the black-canvas JPEG.
+ * Keep the original jade illustration: champagne fill + dark carved ink.
+ * Knock out only the outer canvas and the bi-disc hole.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -20,15 +20,12 @@ const { width, height } = info;
 const pixels = new Uint8ClampedArray(data);
 
 const WORDMARK_Y = 400;
-const DISC_GOLD = [161, 135, 108];
-const CHINESE_GOLD = [161, 135, 108];
-const HOLE_SEEDS = [
-  [511, 185],
-  [511, 165],
-  [511, 205],
-  [491, 185],
-  [531, 185]
-];
+const CX = 510.74;
+const CY = 184.71;
+const HOLE_R = 84;
+const GOLD_LIFT = [1.34, 1.42, 1.48];
+const LINE_INK = [48, 36, 30];
+const CHINESE_GOLD = [216, 192, 160];
 
 function dist2(i) {
   const r = pixels[i];
@@ -56,17 +53,15 @@ let tail = 0;
 
 function enqueue(x, y) {
   if (x < 0 || y < 0 || x >= width || y >= height) return;
+  if (y < WORDMARK_Y && Math.hypot(x - CX, y - CY) <= HOLE_R + 8) return;
   const idx = y * width + x;
   if (seen[idx]) return;
-  if (!isFloodable(idx * 4)) return;
+  if (isGold(idx * 4)) return;
+  if (dist2(idx * 4) > 36) return;
   seen[idx] = 1;
   qx[tail] = x;
   qy[tail] = y;
   tail++;
-}
-
-function isFloodable(i) {
-  return dist2(i) <= 40;
 }
 
 for (let x = 0; x < width; x++) {
@@ -77,7 +72,6 @@ for (let y = 0; y < height; y++) {
   enqueue(0, y);
   enqueue(width - 1, y);
 }
-for (const [x, y] of HOLE_SEEDS) enqueue(x, y);
 
 while (head < tail) {
   const x = qx[head];
@@ -93,31 +87,43 @@ while (head < tail) {
 for (let y = 0; y < height; y++) {
   for (let x = 0; x < width; x++) {
     const i = (y * width + x) * 4;
+    const holeDist = Math.hypot(x - CX, y - CY);
+
+    if (y < WORDMARK_Y && holeDist < HOLE_R) {
+      const t = Math.min(1, (HOLE_R - holeDist) / 2.5);
+      pixels[i + 3] = Math.round(pixels[i + 3] * (1 - t));
+      continue;
+    }
+
     if (pixels[i + 3] < 8) continue;
 
     if (y < WORDMARK_Y) {
-      if (isGold(i)) continue;
-      // Carved lines were the black canvas showing through the gold.
-      pixels[i + 3] = 0;
+      if (isGold(i)) {
+        pixels[i] = Math.min(255, Math.round(pixels[i] * GOLD_LIFT[0]));
+        pixels[i + 1] = Math.min(255, Math.round(pixels[i + 1] * GOLD_LIFT[1]));
+        pixels[i + 2] = Math.min(255, Math.round(pixels[i + 2] * GOLD_LIFT[2]));
+        continue;
+      }
+      // Keep carved ink, just take it off pure black so it isn't a "black ground".
+      if (luma(i) < 40) {
+        pixels[i] = LINE_INK[0];
+        pixels[i + 1] = LINE_INK[1];
+        pixels[i + 2] = LINE_INK[2];
+      }
       continue;
     }
 
     const yLuma = luma(i);
-    // Letter counters / leftover canvas. English ink sits around luma 6.
     if (yLuma < 3) {
       pixels[i + 3] = 0;
       continue;
     }
-
-    // Chinese is a bit lighter than English and should match the jade gold.
     if (yLuma >= 16) {
       pixels[i] = CHINESE_GOLD[0];
       pixels[i + 1] = CHINESE_GOLD[1];
       pixels[i + 2] = CHINESE_GOLD[2];
       continue;
     }
-
-    // English: keep burgundy, lift crushed JPEG values so it reads on ivory.
     const lift = 3.4;
     pixels[i] = Math.min(255, Math.round(pixels[i] * lift));
     pixels[i + 1] = Math.min(255, Math.round(pixels[i + 1] * lift));
