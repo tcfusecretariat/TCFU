@@ -231,6 +231,7 @@ blockquote {
 
 .brand {
   grid-area: brand;
+  background: transparent;
 }
 
 .nav-links {
@@ -303,7 +304,9 @@ html[lang="zh-Hant"] .nav-links {
 }
 
 .brand img {
+  display: block;
   width: clamp(247px, 22.1vw, 359px);
+  height: auto;
   background: transparent;
 }
 
@@ -1433,6 +1436,7 @@ h3 {
   width: var(--footer-brand-width);
   max-width: 100%;
   margin-inline: auto;
+  background: transparent;
 }
 
 .site-footer img {
