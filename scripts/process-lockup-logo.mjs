@@ -1,7 +1,6 @@
 /**
- * Header/footer lockup from the black-canvas JPEG.
- * Keep the original jade illustration: champagne fill + dark carved ink.
- * Knock out only the outer canvas and the bi-disc hole.
+ * The supplied lockup is a JPEG (no alpha). Keep every original colour.
+ * Knock out only the black canvas and the bi-disc hole.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -23,20 +22,12 @@ const WORDMARK_Y = 400;
 const CX = 511.5;
 const CY = 189.5;
 const HOLE_R = 84;
-const OUTER_R = 203;
-const FILL = [205, 178, 142];
-const LINE_INK = [42, 32, 26];
-const CHINESE_GOLD = [205, 178, 142];
 
 function dist2(i) {
   const r = pixels[i];
   const g = pixels[i + 1];
   const b = pixels[i + 2];
   return r * r + g * g + b * b;
-}
-
-function luma(i) {
-  return 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
 }
 
 function isGold(i) {
@@ -91,53 +82,15 @@ for (let y = 0; y < height; y++) {
     const holeDist = Math.hypot(x - CX, y - CY);
 
     if (y < WORDMARK_Y && holeDist < HOLE_R) {
-      const t = Math.min(1, (HOLE_R - holeDist) / 2.5);
-      pixels[i + 3] = Math.round(pixels[i + 3] * (1 - t));
+      pixels[i + 3] = 0;
       continue;
-    }
-
-    if (y < WORDMARK_Y) {
-      if (holeDist > OUTER_R + 1.6) {
-        pixels[i + 3] = 0;
-        continue;
-      }
-      if (holeDist > OUTER_R) {
-        pixels[i + 3] = Math.round(pixels[i + 3] * ((OUTER_R + 1.6 - holeDist) / 1.6));
-      }
     }
 
     if (pixels[i + 3] < 8) continue;
 
-    if (y < WORDMARK_Y) {
-      if (isGold(i)) {
-        pixels[i] = FILL[0];
-        pixels[i + 1] = FILL[1];
-        pixels[i + 2] = FILL[2];
-        continue;
-      }
-      if (luma(i) < 50) {
-        pixels[i] = LINE_INK[0];
-        pixels[i + 1] = LINE_INK[1];
-        pixels[i + 2] = LINE_INK[2];
-      }
-      continue;
-    }
-
-    const yLuma = luma(i);
-    if (yLuma < 3) {
+    if (y >= WORDMARK_Y && dist2(i) <= 36) {
       pixels[i + 3] = 0;
-      continue;
     }
-    if (yLuma >= 16) {
-      pixels[i] = CHINESE_GOLD[0];
-      pixels[i + 1] = CHINESE_GOLD[1];
-      pixels[i + 2] = CHINESE_GOLD[2];
-      continue;
-    }
-    const lift = 3.4;
-    pixels[i] = Math.min(255, Math.round(pixels[i] * lift));
-    pixels[i + 1] = Math.min(255, Math.round(pixels[i + 1] * lift));
-    pixels[i + 2] = Math.min(255, Math.round(pixels[i + 2] * lift));
   }
 }
 

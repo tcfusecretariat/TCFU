@@ -304,7 +304,7 @@ html[lang="zh-Hant"] .nav-links {
 
 .brand img {
   width: clamp(247px, 22.1vw, 359px);
-  background: var(--ivory);
+  background: transparent;
 }
 
 .search-status {
