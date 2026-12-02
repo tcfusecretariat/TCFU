@@ -20,12 +20,13 @@ const { width, height } = info;
 const pixels = new Uint8ClampedArray(data);
 
 const WORDMARK_Y = 400;
-const CX = 510.74;
-const CY = 184.71;
+const CX = 511.5;
+const CY = 189.5;
 const HOLE_R = 84;
-const GOLD_LIFT = [1.34, 1.42, 1.48];
-const LINE_INK = [48, 36, 30];
-const CHINESE_GOLD = [216, 192, 160];
+const OUTER_R = 203;
+const FILL = [205, 178, 142];
+const LINE_INK = [42, 32, 26];
+const CHINESE_GOLD = [205, 178, 142];
 
 function dist2(i) {
   const r = pixels[i];
@@ -95,17 +96,26 @@ for (let y = 0; y < height; y++) {
       continue;
     }
 
+    if (y < WORDMARK_Y) {
+      if (holeDist > OUTER_R + 1.6) {
+        pixels[i + 3] = 0;
+        continue;
+      }
+      if (holeDist > OUTER_R) {
+        pixels[i + 3] = Math.round(pixels[i + 3] * ((OUTER_R + 1.6 - holeDist) / 1.6));
+      }
+    }
+
     if (pixels[i + 3] < 8) continue;
 
     if (y < WORDMARK_Y) {
       if (isGold(i)) {
-        pixels[i] = Math.min(255, Math.round(pixels[i] * GOLD_LIFT[0]));
-        pixels[i + 1] = Math.min(255, Math.round(pixels[i + 1] * GOLD_LIFT[1]));
-        pixels[i + 2] = Math.min(255, Math.round(pixels[i + 2] * GOLD_LIFT[2]));
+        pixels[i] = FILL[0];
+        pixels[i + 1] = FILL[1];
+        pixels[i + 2] = FILL[2];
         continue;
       }
-      // Keep carved ink, just take it off pure black so it isn't a "black ground".
-      if (luma(i) < 40) {
+      if (luma(i) < 50) {
         pixels[i] = LINE_INK[0];
         pixels[i + 1] = LINE_INK[1];
         pixels[i + 2] = LINE_INK[2];
