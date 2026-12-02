@@ -6,7 +6,7 @@ const { locale } = Astro.props as { locale: Locale };
 const doc = governanceContent[locale];
 ---
 
-<main class="content-page detail-page editorial-reveal governance-page">
+<div class="content-page detail-page editorial-reveal governance-page">
   <article class="detail-article">
     <p class="section-kicker">{doc.kicker}</p>
     <h1>{doc.title}</h1>
@@ -22,4 +22,4 @@ const doc = governanceContent[locale];
       {locale !== "zh" && doc.vicePresidentNote && <p class="governance-line governance-note">{doc.vicePresidentNote}</p>}
     </div>
   </article>
-</main>
+</div>

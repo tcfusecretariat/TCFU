@@ -10,7 +10,7 @@ const t = content[locale];
 const news = await getAllNews(locale);
 ---
 
-<main class="news-section editorial-reveal" id="news" data-sanity-news-page={news.length === 0 ? true : undefined}>
+<div class="news-section editorial-reveal" id="news" data-sanity-news-page={news.length === 0 ? true : undefined}>
   {news.length > 0 ? (
     <>
       <div class="section-heading">
@@ -30,5 +30,5 @@ const news = await getAllNews(locale);
   ) : (
     <PlaceholderPage title={t.sections.news.kicker} kicker={t.sections.news.kicker} locale={locale} hideTitle />
   )}
-</main>
+</div>
 <SanityLiveNews locale={locale} mode="list" kicker={t.sections.news.kicker} seedItems={news} />

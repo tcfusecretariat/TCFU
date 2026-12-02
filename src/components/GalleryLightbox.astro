@@ -1,4 +1,6 @@
 ---
+import { a11yCopy } from "@data/content";
+import { defaultLocale, type Locale } from "@data/site";
 import { imageSrc } from "@lib/cms";
 
 type GalleryImage = {
@@ -8,14 +10,17 @@ type GalleryImage = {
   asset?: unknown;
 };
 
-const { images = [] } = Astro.props as { images?: GalleryImage[] };
+const { images = [], locale = defaultLocale } = Astro.props as { images?: GalleryImage[]; locale?: Locale };
+const enlargeLabel = a11yCopy[locale].lightbox;
 ---
 
 {images.length > 0 && (
   <div class="gallery-grid" data-lightbox>
     {images.map((image) => (
       <figure>
-        <img src={image.src || imageSrc(image, 1100)} alt={image.alt || ""} loading="lazy" decoding="async" />
+        <button type="button" aria-label={enlargeLabel}>
+          <img src={image.src || imageSrc(image, 1100)} alt={image.alt || ""} loading="lazy" decoding="async" />
+        </button>
         {(image.caption || image.alt) && <figcaption>{image.caption || image.alt}</figcaption>}
       </figure>
     ))}

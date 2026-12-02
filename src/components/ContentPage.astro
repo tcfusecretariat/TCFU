@@ -21,7 +21,7 @@ const hidePageTitle = slug === "about" || slug === "work";
 ---
 
 {hasBody ? (
-  <main class="content-page detail-page editorial-reveal">
+  <div class="content-page detail-page editorial-reveal">
     <article class="detail-article">
       {kicker && <p class="section-kicker">{kicker}</p>}
       {!hidePageTitle && <h1>{heading}</h1>}
@@ -29,7 +29,7 @@ const hidePageTitle = slug === "about" || slug === "work";
       <PortableBody value={page?.body as unknown[]} locale={locale} />
       {slug === "about" && <LogoStorySection locale={locale} />}
     </article>
-  </main>
+  </div>
 ) : (
   <>
     <PlaceholderPage title={title} kicker={kicker} locale={locale} message={message} hideTitle={hidePageTitle} />

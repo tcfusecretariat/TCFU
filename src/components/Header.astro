@@ -1,11 +1,12 @@
 ---
-import { content } from "@data/content";
+import { a11yCopy, content } from "@data/content";
 import { languages, type Locale } from "@data/site";
 import { getSiteSettings } from "@lib/cms";
 import { localizedPath } from "@lib/seo";
 
 const { locale, path = "" } = Astro.props as { locale: Locale; path?: string };
 const t = content[locale];
+const a11y = a11yCopy[locale];
 const settings = await getSiteSettings(locale);
 const here = localizedPath(locale, path);
 const helloAssoUrl = settings.helloAssoUrl;
@@ -21,22 +22,45 @@ function isCurrentNav(href: string) {
 ---
 
 <header class="site-header">
-  <nav class="main-nav" aria-label="Main navigation">
-    <div class="language-links" aria-label="Language selector">
-      {Object.entries(languages).map(([key, language]) => (
-        <a href={localizedPath(key as Locale, path)} aria-current={key === locale ? "page" : undefined}>{language.label}</a>
-      ))}
+  <nav class="main-nav" aria-label={a11y.nav}>
+    <div class="language-links">
+      <p class="sr-only" id="language-selector-label">{a11y.languages}</p>
+      <ul aria-labelledby="language-selector-label">
+        {Object.entries(languages).map(([key, language]) => (
+          <li>
+            <a
+              href={localizedPath(key as Locale, path)}
+              lang={language.lang}
+              hreflang={language.lang}
+              aria-current={key === locale ? "true" : undefined}
+            >
+              {language.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-    <a class="brand" href={languages[locale].path} aria-label={`${logoAlt} homepage`}>
-      <img src={settings.logo} alt={logoAlt} />
+    <a class="brand" href={languages[locale].path} aria-label={locale === "zh" ? `${logoAlt}首頁` : locale === "fr" ? `Accueil ${logoAlt}` : `${logoAlt} homepage`}>
+      <img src={settings.logo} alt={logoAlt} width="1360" height="980" />
     </a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false">
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label={a11y.menuOpen}
+      data-open-label={a11y.menuOpen}
+      data-close-label={a11y.menuClose}
+      aria-controls="main-menu"
+      aria-expanded="false"
+    >
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="main-menu">
       {t.nav.map((item) =>
         item.href.endsWith("/support/") ? (
-          <a href={helloAssoUrl} target="_blank" rel="noopener">{item.label}</a>
+          <a href={helloAssoUrl} target="_blank" rel="noopener noreferrer">
+            {item.label}
+            <span class="sr-only"> {a11y.newWindow}</span>
+          </a>
         ) : (
           <a href={item.href} aria-current={isCurrentNav(item.href) ? "page" : undefined}>{item.label}</a>
         )

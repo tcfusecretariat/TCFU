@@ -48,7 +48,7 @@ function imageFor(item: CmsSummary) {
 ---
 
 {items.length > 0 ? (
-  <main class="listing-page editorial-reveal">
+  <div class="listing-page editorial-reveal">
     <section class="section-heading">
       <p class="section-kicker">{labels.kicker}</p>
       <h1 set:html={labels.title} />
@@ -67,7 +67,7 @@ function imageFor(item: CmsSummary) {
         );
       })}
     </div>
-  </main>
+  </div>
 ) : (
   <PlaceholderPage title={labels.kicker} locale={locale} />
 )}

@@ -56,7 +56,7 @@ const downloads = article
 ---
 
 {article ? (
-  <main class="news-article-page editorial-reveal" data-sanity-news-article>
+  <div class="news-article-page editorial-reveal" data-sanity-news-article>
     <div class="news-article-shell">
       <nav class="news-breadcrumb" aria-label={locale === "zh" ? "麵包屑" : locale === "fr" ? "Fil d’Ariane" : "Breadcrumb"}>
         <a href={`/${locale}/`}>{chrome.home}</a>
@@ -162,7 +162,7 @@ const downloads = article
         </aside>
       </div>
     </div>
-  </main>
+  </div>
 ) : (
   <div data-sanity-news-article>
     <PlaceholderPage title={t.sections.news.kicker} locale={locale} />

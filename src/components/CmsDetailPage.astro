@@ -41,7 +41,7 @@ const registrationOpen = REGISTRATION_OPEN && item?.registrationUrl && item?.isR
 ---
 
 {item ? (
-  <main class="detail-page editorial-reveal">
+  <div class="detail-page editorial-reveal">
     <article class="detail-article">
       <p class="section-kicker">{labels[kind]}</p>
       <h1>{item.title}</h1>
@@ -50,14 +50,14 @@ const registrationOpen = REGISTRATION_OPEN && item?.registrationUrl && item?.isR
       {item.organizers && <p class="detail-meta">{item.organizers}</p>}
       {image && <img class="detail-cover" src={image} alt={item.coverImage?.alt || item.poster?.alt || item.thumbnail?.alt || item.title} />}
       {(item.summary || item.description) && <p class="detail-summary">{item.summary || item.description}</p>}
-      {registrationOpen && <p><a class="button primary" href={item.registrationUrl} target="_blank" rel="noopener">{registerLabel}</a></p>}
-      {item.programmePdfUrl && <p><a class="button secondary" href={item.programmePdfUrl} target="_blank" rel="noopener">{programmeLabel}</a></p>}
+      {registrationOpen && <p><a class="button primary" href={item.registrationUrl} target="_blank" rel="noopener noreferrer">{registerLabel}</a></p>}
+      {item.programmePdfUrl && <p><a class="button secondary" href={item.programmePdfUrl} target="_blank" rel="noopener noreferrer">{programmeLabel}</a></p>}
       {item.body && <PortableBody value={item.body} locale={locale} />}
       {kind === "resource" && item.fileUrl && (
         <section class="resource-reader detail-reader">
           <div class="resource-copy">
             <div class="resource-actions">
-              <a class="button primary" href={item.fileUrl} target="_blank" rel="noopener">{readLabel}</a>
+              <a class="button primary" href={item.fileUrl} target="_blank" rel="noopener noreferrer">{readLabel}</a>
               <a class="button secondary" href={item.fileUrl} download>{downloadLabel}</a>
             </div>
           </div>
@@ -70,7 +70,7 @@ const registrationOpen = REGISTRATION_OPEN && item?.registrationUrl && item?.isR
             <div class="book-stage">
               <canvas data-canvas aria-label={`${item.title} online reader`}></canvas>
               <p class="book-fallback" data-fallback hidden>
-                <a class="button secondary" href={item.fileUrl} target="_blank" rel="noopener">{readLabel}</a>
+                <a class="button secondary" href={item.fileUrl} target="_blank" rel="noopener noreferrer">{readLabel}</a>
               </p>
             </div>
           </div>
@@ -83,16 +83,16 @@ const registrationOpen = REGISTRATION_OPEN && item?.registrationUrl && item?.isR
       )}
       {kind === "video" && (videoLinks.length > 0 || (item.youtubeUrl && !youtubeSrc)) && (
         <p class="video-links">
-          {item.youtubeUrl && !youtubeSrc && <a class="button secondary" href={item.youtubeUrl} target="_blank" rel="noopener">YouTube</a>}
+          {item.youtubeUrl && !youtubeSrc && <a class="button secondary" href={item.youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>}
           {videoLinks.map((link) => (
-            <a class="button secondary" href={link.url} target="_blank" rel="noopener">{`${link.label} · ${watchLabel}`}</a>
+            <a class="button secondary" href={link.url} target="_blank" rel="noopener noreferrer">{`${link.label} · ${watchLabel}`}</a>
           ))}
         </p>
       )}
       {kind === "video" && item.transcript && <p class="detail-summary">{item.transcript}</p>}
-      {item.gallery && item.gallery.length > 0 && <GalleryLightbox images={item.gallery} />}
+      {item.gallery && item.gallery.length > 0 && <GalleryLightbox images={item.gallery} locale={locale} />}
     </article>
-  </main>
+  </div>
   <script is:inline>
     (async () => {
       const readers = document.querySelectorAll("[data-reader]");

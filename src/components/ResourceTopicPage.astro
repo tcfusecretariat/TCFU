@@ -28,7 +28,7 @@ const editions = editionsForTopic(locale, topic, extra);
 const published = topic.status === "published";
 ---
 
-<main class="resource-page resource-topic">
+<div class="resource-page resource-topic">
   <nav class="resource-breadcrumb" aria-label="Breadcrumb">
     <a href={`/${locale}/`}>{chrome.home}</a>
     <span aria-hidden="true">/</span>
@@ -87,7 +87,7 @@ const published = topic.status === "published";
   {!published && (
     <p class="resource-topic-soon" role="status">{topic.summary[locale] || hubCopy.comingSoon}</p>
   )}
-</main>
+</div>
 
 {published && (
   <script is:inline>

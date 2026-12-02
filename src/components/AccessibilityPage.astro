@@ -1,0 +1,45 @@
+---
+import { accessibilityStatement } from "@data/accessibility-statement";
+import type { Locale } from "@data/site";
+
+const { locale } = Astro.props as { locale: Locale };
+const doc = accessibilityStatement[locale];
+---
+
+<div class="content-page detail-page editorial-reveal">
+  <article class="detail-article">
+    <header>
+      <p class="section-kicker">{doc.kicker}</p>
+      <h1>{doc.title}</h1>
+      <p>{doc.updatedLabel}: {doc.updated}</p>
+    </header>
+
+    {doc.intro.map((paragraph) => <p>{paragraph}</p>)}
+
+    <h2>{doc.statusTitle}</h2>
+    <p><strong>{doc.status}</strong></p>
+    <p>{doc.statusNote}</p>
+
+    <h2>{doc.contactTitle}</h2>
+    <p>{doc.contact}</p>
+
+    <h2>{doc.recourseTitle}</h2>
+    {doc.recourse.map((paragraph) => <p>{paragraph}</p>)}
+    <p>
+      <a href={doc.recourseUrl} rel="noopener noreferrer">{doc.recourseUrlLabel}</a>
+    </p>
+
+    <h2>{doc.scopeTitle}</h2>
+    <p>{doc.scope}</p>
+
+    <h2>{doc.techTitle}</h2>
+    <ul>
+      {doc.tech.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <h2>{doc.limitsTitle}</h2>
+    <ul>
+      {doc.limits.map((item) => <li>{item}</li>)}
+    </ul>
+  </article>
+</div>

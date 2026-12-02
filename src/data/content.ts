@@ -25,7 +25,7 @@ export type HomeContent = {
     news: { kicker: string; title: string };
     support: { kicker: string; title: string; items: string[]; cta: string };
   };
-  footer: { contact: string; donate: string; privacy: string };
+  footer: { contact: string; donate: string; privacy: string; accessibility: string };
   contact: {
     title: string;
     intro: string;
@@ -109,7 +109,7 @@ export const content: Record<Locale, HomeContent> = {
         cta: "支持基金會"
       }
     },
-    footer: { contact: "聯繫我們", donate: "捐助支持", privacy: "隱私政策" },
+    footer: { contact: "聯繫我們", donate: "捐助支持", privacy: "隱私政策", accessibility: "無障礙聲明" },
     contact: {
       title: "聯繫我們",
       intro: "請留下您的訊息，我們會盡快回覆您。",
@@ -154,7 +154,7 @@ export const content: Record<Locale, HomeContent> = {
       news: { kicker: "Latest News", title: "Selected forums activities and publications" },
       support: { kicker: "Support Us", title: "Your support helps love education<br />and classical translation reach the next generation", items: ["Love Education", "Youth projects", "International forums", "Classical translation"], cta: "Support the Foundation" }
     },
-    footer: { contact: "Contact Us", donate: "Support Us", privacy: "Privacy Policy" },
+    footer: { contact: "Contact Us", donate: "Support Us", privacy: "Privacy Policy", accessibility: "Accessibility Statement" },
     contact: {
       title: "Contact Us",
       intro: "Leave your message and we will get back to you as soon as possible.",
@@ -199,7 +199,7 @@ export const content: Record<Locale, HomeContent> = {
       news: { kicker: "Actualités", title: "Forums activités et publications sélectionnés" },
       support: { kicker: "Nous soutenir", title: "Votre soutien aide l’éducation à la paix<br />et la traduction des classiques", items: ["Éducation à la paix", "Projets jeunesse", "Forums internationaux", "Traduction des classiques"], cta: "Soutenir la Fondation" }
     },
-    footer: { contact: "Nous contacter", donate: "Soutenir", privacy: "Politique de confidentialité" },
+    footer: { contact: "Nous contacter", donate: "Soutenir", privacy: "Politique de confidentialité", accessibility: "Déclaration d’accessibilité" },
     contact: {
       title: "Nous contacter",
       intro: "Laissez votre message et nous vous répondrons dès que possible.",
@@ -213,6 +213,67 @@ export const content: Record<Locale, HomeContent> = {
       success: "Votre message a bien été envoyé. Nous vous répondrons dès que possible.",
       error: `Impossible d’envoyer votre message. Réessayez ou écrivez à ${SECRETARIAT_EMAIL}.`
     }
+  }
+};
+
+export const a11yCopy: Record<
+  Locale,
+  {
+    skip: string;
+    menuOpen: string;
+    menuClose: string;
+    languages: string;
+    nav: string;
+    footer: string;
+    footerNav: string;
+    social: string;
+    newWindow: string;
+    close: string;
+    cookie: string;
+    lightbox: string;
+  }
+> = {
+  zh: {
+    skip: "跳到主要內容",
+    menuOpen: "開啟選單",
+    menuClose: "關閉選單",
+    languages: "語言選擇",
+    nav: "主要導航",
+    footer: "頁尾",
+    footerNav: "頁尾連結",
+    social: "社群媒體",
+    newWindow: "在新視窗開啟",
+    close: "關閉",
+    cookie: "Cookie 通知",
+    lightbox: "放大圖片"
+  },
+  en: {
+    skip: "Skip to main content",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    languages: "Language selector",
+    nav: "Main navigation",
+    footer: "Footer",
+    footerNav: "Footer links",
+    social: "Social media",
+    newWindow: "Opens in a new window",
+    close: "Close",
+    cookie: "Cookie notice",
+    lightbox: "Enlarge image"
+  },
+  fr: {
+    skip: "Aller au contenu principal",
+    menuOpen: "Ouvrir le menu",
+    menuClose: "Fermer le menu",
+    languages: "Choix de la langue",
+    nav: "Navigation principale",
+    footer: "Pied de page",
+    footerNav: "Liens du pied de page",
+    social: "Réseaux sociaux",
+    newWindow: "S’ouvre dans une nouvelle fenêtre",
+    close: "Fermer",
+    cookie: "Avis relatif aux cookies",
+    lightbox: "Agrandir l’image"
   }
 };
 

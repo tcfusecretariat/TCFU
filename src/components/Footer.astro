@@ -1,29 +1,32 @@
 ---
-import { content } from "@data/content";
+import { a11yCopy, content } from "@data/content";
 import type { Locale } from "@data/site";
 import { getSiteSettings } from "@lib/cms";
 
 const { locale } = Astro.props as { locale: Locale };
 const t = content[locale];
+const a11y = a11yCopy[locale];
 const settings = await getSiteSettings(locale);
 const helloAssoUrl = settings.helloAssoUrl;
-const logoAlt =
-  locale === "zh" ? "傳統文化基金會" : "Traditional Culture Foundation";
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" aria-label={a11y.footer}>
   <div class="footer-brand">
-    <img src={settings.logo} alt={logoAlt} />
+    <img src={settings.logo} alt="" width="1360" height="980" />
   </div>
   {settings.footer && <p class="footer-note">{settings.footer}</p>}
-  <div class="footer-links">
+  <nav class="footer-links" aria-label={a11y.footerNav}>
     <button class="footer-link contact-trigger" type="button">{t.footer.contact}</button>
-    <a href={helloAssoUrl} target="_blank" rel="noopener">{t.footer.donate}</a>
+    <a href={helloAssoUrl} target="_blank" rel="noopener noreferrer">
+      {t.footer.donate}
+      <span class="sr-only"> {a11y.newWindow}</span>
+    </a>
     <a href={`/${locale}/privacy-policy/`}>{t.footer.privacy}</a>
-  </div>
-  <div class="footer-social" aria-label="Social media">
+    <a href={`/${locale}/accessibility/`}>{t.footer.accessibility}</a>
+  </nav>
+  <div class="footer-social" aria-label={a11y.social}>
     {settings.socialLinks.map((link) => (
-      <a href={link.url} target="_blank" rel="noopener" aria-label={link.label}>
+      <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} (${a11y.newWindow})`}>
         {link.label.toLowerCase().includes("youtube") ? (
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.58 7.19a2.77 2.77 0 0 0-1.95-1.95C17.91 4.78 12 4.78 12 4.78s-5.91 0-7.63.46a2.77 2.77 0 0 0-1.95 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.77 2.77 0 0 0 1.95 1.95c1.72.46 7.63.46 7.63.46s5.91 0 7.63-.46a2.77 2.77 0 0 0 1.95-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.28V8.72L15.68 12 10 15.28Z" /></svg>
         ) : link.label.toLowerCase().includes("instagram") ? (

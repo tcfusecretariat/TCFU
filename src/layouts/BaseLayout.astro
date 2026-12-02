@@ -4,6 +4,7 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import CookieBanner from "@components/CookieBanner.astro";
 import ContactDialog from "@components/ContactDialog.astro";
+import { a11yCopy } from "@data/content";
 import { languages, siteSettings, defaultLocale, type Locale } from "@data/site";
 import { hreflangLinks } from "@lib/seo";
 
@@ -30,6 +31,7 @@ const cloudflareBeacon = JSON.stringify({ token: cloudflareAnalyticsToken });
 const analyticsScript = cloudflareAnalyticsToken
   ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${cloudflareBeacon}'></script>`
   : "";
+const a11y = a11yCopy[locale];
 ---
 
 <!doctype html>
@@ -90,12 +92,15 @@ const analyticsScript = cloudflareAnalyticsToken
     <Fragment set:html={analyticsScript} />
   </head>
   <body data-lang={locale}>
+    <a class="skip-link" href="#main">{a11y.skip}</a>
     <Header locale={locale} path={path} />
-    <slot />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
     <Footer locale={locale} />
     <ContactDialog locale={locale} />
     <CookieBanner locale={locale} />
-    <script is:inline>
+    <script is:inline define:vars={{ lightboxLabel: a11y.lightbox, closeLabel: a11y.close }}>
       document.querySelectorAll(".contact-trigger").forEach((trigger) => {
         trigger.addEventListener("click", () => document.querySelector("dialog.contact-dialog")?.showModal());
       });
@@ -132,12 +137,22 @@ const analyticsScript = cloudflareAnalyticsToken
           const message = String(formData.get("message") || "").trim();
           const consent = formData.get("gdpr-consent");
 
+          form.querySelectorAll("[required]").forEach((field) => {
+            const input = field;
+            if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
+            const invalid =
+              input.type === "checkbox" ? !input.checked : !String(input.value || "").trim();
+            input.setAttribute("aria-invalid", String(invalid));
+          });
+
           if (!name || !fromEmail || !message || !consent) {
             if (status) {
               status.textContent = error;
               status.dataset.state = "error";
+              status.setAttribute("role", "alert");
             }
             if (submitButton) submitButton.disabled = false;
+            form.querySelector("[aria-invalid='true']")?.focus();
             return;
           }
 
@@ -170,29 +185,57 @@ const analyticsScript = cloudflareAnalyticsToken
       });
 
       document.querySelectorAll(".nav-toggle").forEach((button) => {
+        const openLabel = button.getAttribute("data-open-label") || button.getAttribute("aria-label") || "";
+        const closeLabel = button.getAttribute("data-close-label") || openLabel;
+        const menu = document.getElementById(button.getAttribute("aria-controls") || "");
+
+        const setOpen = (open) => {
+          button.setAttribute("aria-expanded", String(open));
+          button.setAttribute("aria-label", open ? closeLabel : openLabel);
+          menu?.toggleAttribute("data-open", open);
+        };
+
         button.addEventListener("click", () => {
-          const menu = document.getElementById(button.getAttribute("aria-controls") || "");
-          const expanded = button.getAttribute("aria-expanded") === "true";
-          button.setAttribute("aria-expanded", String(!expanded));
-          menu?.toggleAttribute("data-open", !expanded);
+          setOpen(button.getAttribute("aria-expanded") !== "true");
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          if (button.getAttribute("aria-expanded") === "true") {
+            setOpen(false);
+            button.focus();
+          }
         });
       });
 
-      const lightbox = document.createElement("dialog");
-      lightbox.className = "lightbox-dialog";
-      lightbox.innerHTML = '<button type="button" class="dialog-close" aria-label="Close">×</button><img alt="" /><p></p>';
-      document.body.append(lightbox);
-      lightbox.querySelector("button")?.addEventListener("click", () => lightbox.close());
-      document.querySelectorAll("[data-lightbox] img, img[data-lightbox]").forEach((image) => {
-        image.addEventListener("click", () => {
-          const img = lightbox.querySelector("img");
-          const caption = lightbox.querySelector("p");
-          img.src = image.currentSrc || image.src;
-          img.alt = image.alt || "";
-          caption.textContent = image.alt || "";
-          lightbox.showModal();
+      const lightboxTriggers = document.querySelectorAll("[data-lightbox] img, img[data-lightbox]");
+      if (lightboxTriggers.length) {
+        const lightbox = document.createElement("dialog");
+        lightbox.className = "lightbox-dialog";
+        lightbox.setAttribute("aria-label", lightboxLabel);
+        lightbox.innerHTML =
+          '<button type="button" class="dialog-close" aria-label="' +
+          closeLabel +
+          '">×</button><img alt="" /><p></p>';
+        document.body.append(lightbox);
+        lightbox.querySelector("button")?.addEventListener("click", () => lightbox.close());
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox) lightbox.close();
         });
-      });
+        lightboxTriggers.forEach((image) => {
+          const open = () => {
+            const img = lightbox.querySelector("img");
+            const caption = lightbox.querySelector("p");
+            if (!(img instanceof HTMLImageElement) || !caption) return;
+            img.src = image.currentSrc || image.src;
+            img.alt = image.alt || "";
+            caption.textContent = image.alt || "";
+            lightbox.showModal();
+          };
+          const trigger = image.closest("button") || image;
+          trigger.addEventListener("click", open);
+        });
+      }
     </script>
   </body>
 </html>

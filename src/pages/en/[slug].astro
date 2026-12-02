@@ -4,6 +4,7 @@ import AboutPage from "@components/AboutPage.astro";
 import ContactPage from "@components/ContactPage.astro";
 import ContentPage from "@components/ContentPage.astro";
 import GovernancePage from "@components/GovernancePage.astro";
+import AccessibilityPage from "@components/AccessibilityPage.astro";
 import PlaceholderPage from "@components/PlaceholderPage.astro";
 import { content, projects, staticPages } from "@data/content";
 import { getPage } from "@lib/cms";
@@ -39,6 +40,8 @@ const metaDescription = page?.seoDescription || t.metaDescription;
     <GovernancePage locale={locale} />
   ) : slug === "about" ? (
     <AboutPage locale={locale} kicker={title} />
+  ) : slug === "accessibility" ? (
+    <AccessibilityPage locale={locale} />
   ) : editableKeys.includes(slug) ? (
     <ContentPage locale={locale} title={title} page={page} message={message} slug={slug} />
   ) : (

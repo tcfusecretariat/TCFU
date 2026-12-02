@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "@data/site";
-import { content } from "@data/content";
+import { a11yCopy, content } from "@data/content";
 
 const { locale, class: className = "", dialogMode = false } = Astro.props as {
   locale: Locale;
@@ -8,6 +8,8 @@ const { locale, class: className = "", dialogMode = false } = Astro.props as {
   dialogMode?: boolean;
 };
 const t = content[locale].contact;
+const a11y = a11yCopy[locale];
+const fieldId = (name: string) => `${dialogMode ? "dialog" : "page"}-${name}-${locale}`;
 ---
 
 <form
@@ -19,15 +21,27 @@ const t = content[locale].contact;
   autocomplete="on"
   novalidate
 >
-  {dialogMode && <button class="dialog-close" type="button" aria-label="Close">×</button>}
+  {dialogMode && <button class="dialog-close" type="button" aria-label={a11y.close}>×</button>}
   <input type="hidden" name="locale" value={locale} />
-  <p class="section-kicker">{t.title}</p>
+  <p class="section-kicker" aria-hidden="true">{t.title}</p>
   <h2 id={dialogMode ? "contact-dialog-title" : undefined}>{t.title}</h2>
   <p>{t.intro}</p>
-  <label><span>{t.name}</span><input name="name" type="text" required autocomplete="name" /></label>
-  <label><span>{t.email}</span><input name="email" type="email" required autocomplete="email" inputmode="email" /></label>
-  <label><span>{t.subject}</span><input name="subject" type="text" autocomplete="off" inputmode="text" /></label>
-  <label><span>{t.message}</span><textarea name="message" rows="6" required autocomplete="off" inputmode="text"></textarea></label>
+  <label for={fieldId("name")}>
+    <span>{t.name}</span>
+    <input id={fieldId("name")} name="name" type="text" required autocomplete="name" />
+  </label>
+  <label for={fieldId("email")}>
+    <span>{t.email}</span>
+    <input id={fieldId("email")} name="email" type="email" required autocomplete="email" inputmode="email" />
+  </label>
+  <label for={fieldId("subject")}>
+    <span>{t.subject}</span>
+    <input id={fieldId("subject")} name="subject" type="text" autocomplete="off" inputmode="text" />
+  </label>
+  <label for={fieldId("message")}>
+    <span>{t.message}</span>
+    <textarea id={fieldId("message")} name="message" rows="6" required autocomplete="off" inputmode="text"></textarea>
+  </label>
   <label class="consent-field">
     <input name="gdpr-consent" type="checkbox" required />
     <span>
@@ -49,5 +63,5 @@ const t = content[locale].contact;
     </span>
   </label>
   <button class="button primary" type="submit">{t.submit}</button>
-  <p class="form-status" data-form-status aria-live="polite"></p>
+  <p class="form-status" data-form-status role="status" aria-live="polite"></p>
 </form>

@@ -12,10 +12,10 @@ const { title, kicker = title, locale = defaultLocale, message, hideTitle = fals
 const resolvedMessage = message || placeholderText[locale] || placeholderText.en;
 ---
 
-<main class="placeholder-page">
+<div class="placeholder-page">
   <section class="placeholder-content editorial-reveal">
     <p class="section-kicker">{kicker}</p>
     {!hideTitle && <h1>{title}</h1>}
     <p>{resolvedMessage}</p>
   </section>
-</main>
+</div>

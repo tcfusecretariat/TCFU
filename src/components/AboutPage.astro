@@ -13,7 +13,7 @@ const brochure = getAboutBrochurePdf(locale);
 const brochureCopy = aboutBrochureCopy[locale];
 ---
 
-<main class="content-page detail-page about-page editorial-reveal">
+<div class="content-page detail-page about-page editorial-reveal">
   <article class="detail-article">
     <p class="section-kicker">{kicker}</p>
     <div class="portable-body about-intro">
@@ -46,7 +46,7 @@ const brochureCopy = aboutBrochureCopy[locale];
 
     <LogoStorySection locale={locale} />
   </article>
-</main>
+</div>
 
 <script is:inline>
   (() => {

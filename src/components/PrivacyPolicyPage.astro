@@ -6,7 +6,7 @@ const { locale } = Astro.props as { locale: Locale };
 const doc = privacyPolicyContent[locale];
 ---
 
-<main class="content-page privacy-policy-page detail-page editorial-reveal">
+<div class="content-page privacy-policy-page detail-page editorial-reveal">
   <article class="detail-article privacy-policy-article">
     <header class="privacy-policy-header">
       <p class="section-kicker">{doc.kicker}</p>
@@ -106,7 +106,7 @@ const doc = privacyPolicyContent[locale];
       </div>
     </div>
   </article>
-</main>
+</div>
 
 <script>
   function initPrivacyTabs(root: HTMLElement) {

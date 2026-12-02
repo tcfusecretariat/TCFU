@@ -1,16 +1,44 @@
 ---
-const { locale } = Astro.props;
+import { a11yCopy } from "@data/content";
+import type { Locale } from "@data/site";
+
+const { locale } = Astro.props as { locale: Locale };
+const a11y = a11yCopy[locale];
 const copy = {
-  zh: { text: "我們使用必要 Cookie 維持網站運作，並在您同意後使用分析 Cookie 改善服務。", accept: "Accept", reject: "Reject", settings: "Settings", analytics: "允許分析 Cookie", save: "Save settings" },
-  en: { text: "We use necessary cookies for the website and optional analytics cookies only with your consent.", accept: "Accept", reject: "Reject", settings: "Settings", analytics: "Allow analytics cookies", save: "Save settings" },
-  fr: { text: "Nous utilisons des cookies nécessaires au site et des cookies analytiques uniquement avec votre accord.", accept: "Accept", reject: "Reject", settings: "Settings", analytics: "Autoriser les cookies analytiques", save: "Save settings" }
-}[locale as "zh" | "en" | "fr"];
+  zh: {
+    text: "我們使用必要 Cookie 維持網站運作，並在您同意後使用分析 Cookie 改善服務。",
+    accept: "接受",
+    reject: "拒絕",
+    settings: "設定",
+    analytics: "允許分析 Cookie",
+    save: "儲存設定"
+  },
+  en: {
+    text: "We use necessary cookies for the website and optional analytics cookies only with your consent.",
+    accept: "Accept",
+    reject: "Reject",
+    settings: "Settings",
+    analytics: "Allow analytics cookies",
+    save: "Save settings"
+  },
+  fr: {
+    text: "Nous utilisons des cookies nécessaires au site et des cookies analytiques uniquement avec votre accord.",
+    accept: "Accepter",
+    reject: "Refuser",
+    settings: "Paramètres",
+    analytics: "Autoriser les cookies analytiques",
+    save: "Enregistrer"
+  }
+}[locale];
 ---
 
-<section class="cookie-banner" aria-label="Cookie notice" data-cookie-banner>
+<section class="cookie-banner" aria-label={a11y.cookie} data-cookie-banner>
   <p>{copy.text}</p>
   <div class="cookie-settings" data-cookie-settings hidden>
-    <label><input type="checkbox" data-analytics-cookie /> {copy.analytics}</label>
+    <label>
+      <input type="checkbox" data-analytics-cookie />
+      {copy.analytics}
+    </label>
     <button type="button" data-cookie-choice="settings-save">{copy.save}</button>
   </div>
   <div>
@@ -31,7 +59,9 @@ const copy = {
         return;
       }
       if (choice === "settings-save") {
-        const analytics = document.querySelector<HTMLInputElement>("[data-analytics-cookie]")?.checked ? "analytics" : "necessary";
+        const analytics = document.querySelector<HTMLInputElement>("[data-analytics-cookie]")?.checked
+          ? "analytics"
+          : "necessary";
         localStorage.setItem("tcf-cookie-choice", analytics);
       } else {
         localStorage.setItem("tcf-cookie-choice", choice);
