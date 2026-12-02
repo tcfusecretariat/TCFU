@@ -1,7 +1,7 @@
 /**
- * Knock out the black canvas on the TCF lockup JPEG and write a transparent PNG
- * for the header / footer. Source is a dark-on-black export: jade disc, dark
- * English wordmark, bronze Chinese wordmark.
+ * Build the header/footer lockup from the black-canvas JPEG:
+ * gold jade disc (stencil — carved black is the canvas, so it becomes
+ * transparent), dark English, gold Chinese.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -18,7 +18,10 @@ const { data, info } = await sharp(input).ensureAlpha().raw().toBuffer({
 });
 const { width, height } = info;
 const pixels = new Uint8ClampedArray(data);
+
 const WORDMARK_Y = 400;
+const DISC_GOLD = [161, 135, 108];
+const CHINESE_GOLD = [161, 135, 108];
 const HOLE_SEEDS = [
   [511, 185],
   [511, 165],
@@ -34,8 +37,15 @@ function dist2(i) {
   return r * r + g * g + b * b;
 }
 
-function isFloodable(i) {
-  return dist2(i) <= 40;
+function luma(i) {
+  return 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
+}
+
+function isGold(i) {
+  const r = pixels[i];
+  const g = pixels[i + 1];
+  const b = pixels[i + 2];
+  return r > 80 && g > 55 && b > 35 && r >= g - 4 && r + g + b > 180;
 }
 
 const qx = new Int32Array(width * height);
@@ -53,6 +63,10 @@ function enqueue(x, y) {
   qx[tail] = x;
   qy[tail] = y;
   tail++;
+}
+
+function isFloodable(i) {
+  return dist2(i) <= 40;
 }
 
 for (let x = 0; x < width; x++) {
@@ -79,126 +93,35 @@ while (head < tail) {
 for (let y = 0; y < height; y++) {
   for (let x = 0; x < width; x++) {
     const i = (y * width + x) * 4;
-    const d2 = dist2(i);
+    if (pixels[i + 3] < 8) continue;
 
-    if (y >= WORDMARK_Y) {
-      if (d2 <= 28) {
-        pixels[i + 3] = 0;
-        continue;
-      }
-      if (d2 <= 90) {
-        const t = (Math.sqrt(d2) - Math.sqrt(28)) / (Math.sqrt(90) - Math.sqrt(28));
-        pixels[i + 3] = Math.min(pixels[i + 3], Math.round(255 * t));
-      }
-    }
-  }
-}
-
-function luma(i) {
-  return 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
-}
-
-function touchesTransparent(x, y) {
-  for (let dy = -1; dy <= 1; dy++) {
-    for (let dx = -1; dx <= 1; dx++) {
-      if (!dx && !dy) continue;
-      const nx = x + dx;
-      const ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= width || ny >= height) return true;
-      if (pixels[(ny * width + nx) * 4 + 3] < 16) return true;
-    }
-  }
-  return false;
-}
-
-// Drop remaining canvas black on the disc rim / hole, then recolor carved
-// ink so the jade bi is bronze-on-ivory instead of black-on-ivory.
-const BRONZE_LINE = [122, 98, 72];
-const WORD_INK = [74, 55, 44];
-for (let y = 0; y < height; y++) {
-  for (let x = 0; x < width; x++) {
-    const i = (y * width + x) * 4;
-    if (pixels[i + 3] < 16) continue;
-    const yLuma = luma(i);
-    if (y < WORDMARK_Y && yLuma < 28 && touchesTransparent(x, y)) {
+    if (y < WORDMARK_Y) {
+      if (isGold(i)) continue;
+      // Carved lines were the black canvas showing through the gold.
       pixels[i + 3] = 0;
       continue;
     }
-    if (yLuma >= 48) continue;
-    const target = y < WORDMARK_Y ? BRONZE_LINE : WORD_INK;
-    const t = Math.min(1, (48 - yLuma) / 48);
-    pixels[i] = Math.round(pixels[i] * (1 - t) + target[0] * t);
-    pixels[i + 1] = Math.round(pixels[i + 1] * (1 - t) + target[1] * t);
-    pixels[i + 2] = Math.round(pixels[i + 2] * (1 - t) + target[2] * t);
-  }
-}
 
-for (let pass = 0; pass < 3; pass++) {
-  const doomed = [];
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const i = (y * width + x) * 4;
-      if (pixels[i + 3] < 16 || luma(i) > 32) continue;
-      let open = 0;
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          if (!dx && !dy) continue;
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= width || ny >= height) {
-            open++;
-            continue;
-          }
-          if (pixels[(ny * width + nx) * 4 + 3] < 16) open++;
-        }
-      }
-      if (open >= 3) doomed.push(i);
-    }
-  }
-  for (const i of doomed) pixels[i + 3] = 0;
-}
-
-const visited = new Uint8Array(width * height);
-head = 0;
-tail = 0;
-
-for (let y = WORDMARK_Y; y < height; y++) {
-  for (let x = 0; x < width; x++) {
-    const idx = y * width + x;
-    if (visited[idx] || pixels[idx * 4 + 3] < 16) continue;
-
-    head = 0;
-    tail = 0;
-    qx[tail] = x;
-    qy[tail] = y;
-    tail++;
-    visited[idx] = 1;
-    const blob = [];
-
-    while (head < tail) {
-      const cx = qx[head];
-      const cy = qy[head];
-      head++;
-      blob.push(cy * width + cx);
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          if (!dx && !dy) continue;
-          const nx = cx + dx;
-          const ny = cy + dy;
-          if (nx < 0 || ny < 0 || nx >= width || ny >= height || ny < WORDMARK_Y) continue;
-          const nidx = ny * width + nx;
-          if (visited[nidx] || pixels[nidx * 4 + 3] < 16) continue;
-          visited[nidx] = 1;
-          qx[tail] = nx;
-          qy[tail] = ny;
-          tail++;
-        }
-      }
+    const yLuma = luma(i);
+    // Letter counters / leftover canvas. English ink sits around luma 6.
+    if (yLuma < 3) {
+      pixels[i + 3] = 0;
+      continue;
     }
 
-    if (blob.length < 18) {
-      for (const p of blob) pixels[p * 4 + 3] = 0;
+    // Chinese is a bit lighter than English and should match the jade gold.
+    if (yLuma >= 16) {
+      pixels[i] = CHINESE_GOLD[0];
+      pixels[i + 1] = CHINESE_GOLD[1];
+      pixels[i + 2] = CHINESE_GOLD[2];
+      continue;
     }
+
+    // English: keep burgundy, lift crushed JPEG values so it reads on ivory.
+    const lift = 3.4;
+    pixels[i] = Math.min(255, Math.round(pixels[i] * lift));
+    pixels[i + 1] = Math.min(255, Math.round(pixels[i + 1] * lift));
+    pixels[i + 2] = Math.min(255, Math.round(pixels[i + 2] * lift));
   }
 }
 
@@ -241,9 +164,13 @@ const png = await sharp(cropped, {
 
 writeFileSync(pngOut, png);
 
-const ivory = { r: 251, g: 250, b: 245 };
 await sharp({
-  create: { width: cropW, height: cropH, channels: 3, background: ivory }
+  create: {
+    width: cropW,
+    height: cropH,
+    channels: 3,
+    background: { r: 251, g: 250, b: 245 }
+  }
 })
   .composite([{ input: png, blend: "over" }])
   .png()
