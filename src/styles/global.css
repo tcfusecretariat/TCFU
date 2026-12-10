@@ -1565,6 +1565,17 @@ h3 {
   fill: currentColor;
 }
 
+.footer-social a.is-xiaohongshu {
+  width: auto;
+  min-width: 42px;
+  padding: 0 13px;
+}
+
+.footer-social svg.icon-xiaohongshu {
+  width: 52px;
+  height: 21px;
+}
+
 .contact-dialog {
   width: min(620px, calc(100vw - 32px));
   border: 1px solid var(--line);

@@ -1,6 +1,6 @@
 import { fallbackResources, getResourceReaderTitle, isExcludedResource, toGoverningPrinciplesTitleCase } from "@data/resources";
 import { content } from "@data/content";
-import { siteSettings as fallbackSiteSettings, defaultLocale, type Locale } from "@data/site";
+import { siteSettings as fallbackSiteSettings, defaultLocale, XIAOHONGSHU_URL, type Locale } from "@data/site";
 import { fetchOptional, imageUrl, sanityApiUrl } from "@lib/sanity";
 import { resourcesSummaryQuery } from "@lib/sanity-queries";
 import { normalizeZhCopy, stripRocMentions } from "@lib/zh-copy";
@@ -223,16 +223,10 @@ export async function getSiteSettings(locale: Locale = defaultLocale): Promise<R
   );
 
   const socialLinks = [
-    ...(data?.youtubeUrl ? [{ label: "YouTube", url: data.youtubeUrl }] : []),
-    ...(data?.instagramUrl ? [{ label: "Instagram", url: data.instagramUrl }] : [])
+    { label: "YouTube", url: data?.youtubeUrl || "https://www.youtube.com/@Traditional_Culture_Foundation" },
+    { label: "Instagram", url: data?.instagramUrl || "https://www.instagram.com/traditionalculture.foundation" },
+    { label: "Xiaohongshu", url: XIAOHONGSHU_URL }
   ];
-
-  if (socialLinks.length === 0) {
-    socialLinks.push(
-      { label: "YouTube", url: "https://www.youtube.com/@Traditional_Culture_Foundation" },
-      { label: "Instagram", url: "https://www.instagram.com/traditionalculture.foundation" }
-    );
-  }
 
   const siteTitle =
     locale === "en" ? data?.siteTitleEn : locale === "fr" ? data?.siteTitleFr : data?.siteTitleZh;

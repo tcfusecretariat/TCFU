@@ -10,10 +10,13 @@ export const defaultLocale: Locale = "en";
 
 export const SECRETARIAT_EMAIL = "secretariat@traditionalculturefoundation.org";
 
+export const XIAOHONGSHU_URL = "https://xhslink.com/m/6W7kdRlRO6W";
+
 export const siteSettings = {
   name: "Traditional Culture Foundation at UNESCO",
   email: SECRETARIAT_EMAIL,
   helloAssoUrl: "https://www.helloasso.com/associations/traditional-culture-foundation-at-unesco",
+  xiaohongshuUrl: XIAOHONGSHU_URL,
   logo: "/assets/tcf-logo.png?v=16",
   logoMark: "/assets/tcf-logo-mark.png",
   calligraphy: "/assets/calligraphy-qixin-black.png",
