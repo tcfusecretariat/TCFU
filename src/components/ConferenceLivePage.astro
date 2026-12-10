@@ -7,7 +7,7 @@ import {
   getLiveDownloads,
   livePageCopy
 } from "@data/conference-live";
-import { formatLivePhotoTime, getLivePhotos } from "@data/live-updates";
+import { getLivePhotos } from "@data/live-updates";
 import type { Locale } from "@data/site";
 
 const { locale } = Astro.props as { locale: Locale };
@@ -137,24 +137,21 @@ const photoPayload = photos.map((photo) => ({
       {
         photos.length > 0 && (
           <ul class="live-photo-grid" data-live-photo-grid>
-            {photos.map((photo) => {
-              const time = formatLivePhotoTime(photo.takenAt, locale);
-              const dayLabel = photo.day === 1 ? t.day1 : t.day2;
-              return (
+            {photos.map((photo) => (
                 <li
                   data-live-photo
                   data-id={photo.id}
                   data-day={photo.day}
                   data-highlight={photo.highlight ? "true" : "false"}
                 >
-                  <button type="button" class="live-photo-open" data-open-photo={photo.id}>
+                  <button type="button" class="live-photo-open" data-open-photo={photo.id} aria-label={photo.alt[locale]}>
                     <span class="live-photo-frame">
                       <picture>
                         {photo.images.thumbAvif && <source type="image/avif" srcset={photo.images.thumbAvif} />}
                         {photo.images.thumbWebp && <source type="image/webp" srcset={photo.images.thumbWebp} />}
                         <img
                           src={photo.images.thumbJpg}
-                          alt={photo.alt[locale]}
+                          alt=""
                           width={photo.images.width}
                           height={photo.images.height}
                           loading="lazy"
@@ -162,16 +159,9 @@ const photoPayload = photos.map((photo) => ({
                         />
                       </picture>
                     </span>
-                    <span class="live-photo-meta">
-                      <span class="live-photo-time">
-                        {time} · {dayLabel}
-                      </span>
-                      <span class="live-photo-caption">{photo.caption[locale]}</span>
-                    </span>
                   </button>
                 </li>
-              );
-            })}
+            ))}
           </ul>
         )
       }
@@ -185,10 +175,6 @@ const photoPayload = photos.map((photo) => ({
     <button class="live-lightbox-nav" type="button" data-lightbox-prev aria-label={t.lightboxPrevious}>‹</button>
     <figure class="live-lightbox-figure">
       <img data-lightbox-image alt="" />
-      <figcaption>
-        <p class="live-lightbox-kicker" data-lightbox-kicker></p>
-        <p class="live-lightbox-caption" data-lightbox-caption></p>
-      </figcaption>
     </figure>
     <button class="live-lightbox-nav" type="button" data-lightbox-next aria-label={t.lightboxNext}>›</button>
   </div>
@@ -204,9 +190,7 @@ const photoPayload = photos.map((photo) => ({
     expandLabel: `${t.readFullConceptNote} ↓`,
     collapseLabel: `${t.collapseConceptNote} ↑`,
     copyLabel: t.lightboxCopyLink,
-    copiedLabel: t.lightboxCopied,
-    day1Label: t.day1,
-    day2Label: t.day2
+    copiedLabel: t.lightboxCopied
   }}
 >
   const conceptPanel = document.querySelector("[data-live-concept-panel]");
@@ -224,8 +208,6 @@ const photoPayload = photos.map((photo) => ({
 
   const lightbox = document.querySelector("[data-live-lightbox]");
   const lightboxImage = document.querySelector("[data-lightbox-image]");
-  const lightboxCaption = document.querySelector("[data-lightbox-caption]");
-  const lightboxKicker = document.querySelector("[data-lightbox-kicker]");
   const lightboxDownload = document.querySelector("[data-lightbox-download]");
   const lightboxCopy = document.querySelector("[data-lightbox-copy]");
   let currentIndex = 0;
@@ -253,8 +235,6 @@ const photoPayload = photos.map((photo) => ({
     if (!(lightboxImage instanceof HTMLImageElement) || !photo) return;
     lightboxImage.src = photo.full;
     lightboxImage.alt = photo.alt;
-    if (lightboxCaption) lightboxCaption.textContent = photo.caption;
-    if (lightboxKicker) lightboxKicker.textContent = `${photo.day === 1 ? day1Label : day2Label}`;
     if (lightboxDownload instanceof HTMLAnchorElement) {
       lightboxDownload.href = photo.download;
       lightboxDownload.setAttribute("download", photo.filename);
