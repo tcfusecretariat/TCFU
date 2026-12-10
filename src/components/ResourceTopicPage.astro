@@ -2,6 +2,7 @@
 import SanityLiveResources from "@components/SanityLiveResources.astro";
 import { getResources } from "@lib/cms";
 import { formatPdfSize } from "@lib/news";
+import { toGoverningPrinciplesTitleCase } from "@data/resources";
 import {
   editionsForTopic,
   libraryHubCopy,
@@ -41,7 +42,7 @@ const published = topic.status === "published";
     <img class="resource-topic-cover" src={topic.coverImage} alt={topic.coverImageAlt[locale]} />
     <div class="resource-topic-intro">
       <p class="section-kicker">{topic.resourceType[locale]}</p>
-      <h1>{topic.title[locale]}</h1>
+      <h1>{toGoverningPrinciplesTitleCase(topic.title[locale])}</h1>
       {subtitle && <p class="resource-topic-subtitle">{subtitle}</p>}
       {body && <p class="resource-topic-body">{body}</p>}
       <a class="text-link" href={libraryHref(locale)}>{chrome.back}</a>

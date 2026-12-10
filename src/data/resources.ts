@@ -29,8 +29,12 @@ export const resourceReaderTitles: Record<string, string> = {
   "qunshu-zhiyao-fr-vol1": "Les principes de gouvernance de la Chine ancienne"
 };
 
+export function toGoverningPrinciplesTitleCase(text: string) {
+  return text.replace(/THE GOVERNING PRINCIPLES OF ANCIENT CHINA/g, "The Governing Principles of Ancient China");
+}
+
 export function getResourceReaderTitle(slug: string, fallbackTitle = ""): string {
-  return resourceReaderTitles[slug] ?? fallbackTitle;
+  return toGoverningPrinciplesTitleCase(resourceReaderTitles[slug] ?? fallbackTitle);
 }
 
 export const fallbackResources: Record<Locale, LibraryResource[]> = {

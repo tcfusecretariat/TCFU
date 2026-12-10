@@ -1,5 +1,6 @@
 ---
 import { projects } from "@data/content";
+import { toGoverningPrinciplesTitleCase } from "@data/resources";
 import { siteSettings, type Locale } from "@data/site";
 import { getHomeContent, getItems, getPartners, getSiteSettings, imageSrc } from "@lib/cms";
 import { getLatestNews } from "@lib/news";
@@ -118,14 +119,14 @@ function projectHref(
           cmsProjects.map((project) => (
             <a href={projectHref(locale, project)}>
               <span>{project.summary || home.projects.kicker}</span>
-              <strong>{project.title}</strong>
+              <strong>{toGoverningPrinciplesTitleCase(project.title)}</strong>
             </a>
           ))
         ) : (
           projects.map((project) => (
             <a href={projectHref(locale, project)}>
               <span>{project.eyebrow}</span>
-              <strong>{project[locale]}</strong>
+              <strong>{toGoverningPrinciplesTitleCase(project[locale])}</strong>
             </a>
           ))
         )}

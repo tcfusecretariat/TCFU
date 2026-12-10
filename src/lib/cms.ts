@@ -1,4 +1,4 @@
-import { fallbackResources, getResourceReaderTitle, isExcludedResource } from "@data/resources";
+import { fallbackResources, getResourceReaderTitle, isExcludedResource, toGoverningPrinciplesTitleCase } from "@data/resources";
 import { content } from "@data/content";
 import { siteSettings as fallbackSiteSettings, defaultLocale, type Locale } from "@data/site";
 import { fetchOptional, imageUrl, sanityApiUrl } from "@lib/sanity";
@@ -157,13 +157,20 @@ export function imageSrc(image?: ImageValue, width = 1200) {
   }
 }
 
+function withGoverningPrinciplesTitleCase<T extends { title?: string }>(item: T): T {
+  if (!item?.title) return item;
+  return { ...item, title: toGoverningPrinciplesTitleCase(item.title) };
+}
+
 export async function getItems(kind: CmsKind, locale: Locale, limit?: number) {
   const range = typeof limit === "number" ? `[0...${limit}]` : "";
-  return fetchOptional<CmsSummary[]>(summaryQuery(kind, range), { locale }, []);
+  const items = await fetchOptional<CmsSummary[]>(summaryQuery(kind, range), { locale }, []);
+  return items.map(withGoverningPrinciplesTitleCase);
 }
 
 export async function getItem(kind: CmsKind, locale: Locale, slug: string) {
-  return fetchOptional<CmsDetail | null>(detailQuery(kind), { locale, slug }, null);
+  const item = await fetchOptional<CmsDetail | null>(detailQuery(kind), { locale, slug }, null);
+  return item ? withGoverningPrinciplesTitleCase(item) : item;
 }
 
 export async function getPartners() {
@@ -308,7 +315,7 @@ export async function getResourceItem(locale: Locale, slug: string) {
   if (!fallback) return null;
 
   return {
-    title: fallback.title,
+    title: toGoverningPrinciplesTitleCase(fallback.title),
     slug: fallback.slug,
     language: locale,
     description: fallback.description,
@@ -432,7 +439,9 @@ export async function getHomeContent(locale: Locale) {
     library: {
       kicker: zhText(locale, doc?.libraryKicker || fallback.sections.library.kicker),
       title: zhText(locale, doc?.libraryTitle || fallback.sections.library.title),
-      description: zhText(locale, doc?.libraryDescription || fallback.sections.library.description),
+      description: toGoverningPrinciplesTitleCase(
+        zhText(locale, doc?.libraryDescription || fallback.sections.library.description)
+      ),
       languages: doc?.libraryLanguages?.length ? doc.libraryLanguages : fallback.sections.library.languages
     },
     event: {

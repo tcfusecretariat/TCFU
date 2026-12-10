@@ -92,7 +92,7 @@ export const content: Record<Locale, HomeContent> = {
       library: {
         kicker: "資源中心",
         title: "傳統智慧 世界共享",
-        description: "《群書治要》THE GOVERNING PRINCIPLES OF ANCIENT CHINA 是基金會推動傳統智慧全球共享的重要出版與翻譯計劃。",
+        description: "《群書治要》The Governing Principles of Ancient China 是基金會推動傳統智慧全球共享的重要出版與翻譯計劃。",
         languages: ["中文", "English", "Français", "Deutsch", "Русский", "Español", "العربية", "日本語"]
       },
       event: {
@@ -149,7 +149,7 @@ export const content: Record<Locale, HomeContent> = {
       philosophy: { kicker: "Core Philosophy", title: "True peace begins<br />within the human heart", paragraphs: ["We believe every person carries an inner force capable of nurturing personal growth, family harmony, social progress, and world peace.", "The Foundation works through education, culture, and dialogue among civilizations to awaken and cultivate this inner driving force."] },
       work: { kicker: "Core Work", title: "Four pillars connecting inner growth<br />with peace in the world", pillars: [{ title: "Love Education", subtitle: "" }, { title: "Youth Well-being", subtitle: "" }, { title: "Intercultural Dialogue", subtitle: "" }, { title: "Traditional Wisdom", subtitle: "" }] },
       projects: { kicker: "Flagship Projects", title: "Building a future-facing platform for peace<br />through education, classics and forums" },
-      library: { kicker: "Resource Center", title: "Traditional Wisdom Shared with the World", description: "THE GOVERNING PRINCIPLES OF ANCIENT CHINA is a flagship translation and publishing initiative for sharing classical wisdom globally.", languages: ["中文", "English", "Français", "Deutsch", "Русский", "Español", "العربية", "日本語"] },
+      library: { kicker: "Resource Center", title: "Traditional Wisdom Shared with the World", description: "The Governing Principles of Ancient China is a flagship translation and publishing initiative for sharing classical wisdom globally.", languages: ["中文", "English", "Français", "Deutsch", "Русский", "Español", "العربية", "日本語"] },
       event: { kicker: "Our Forum", title: "2025 International Peace Conference held at UNESCO", description: "The Foundation co-organized the International Peace Conference on Education for Well-being 2025, focusing on youth well-being, education, and intercultural dialogue.", link: "View Programme" },
       news: { kicker: "Latest News", title: "Selected forums activities and publications" },
       support: { kicker: "Support Us", title: "Your support helps love education<br />and classical translation reach the next generation", items: ["Love Education", "Youth projects", "International forums", "Classical translation"], cta: "Support the Foundation" }
@@ -279,7 +279,7 @@ export const a11yCopy: Record<
 
 export const projects = [
   { href: "project-peace-conference", path: "/live/", eyebrow: "International Peace Conference on Education for Well-being", zh: "世界和平論壇", en: "World Peace Forum", fr: "Forum mondial pour la paix" },
-  { href: "project-translation", path: "/library/", eyebrow: "Global Translation Project", zh: "群書治要全球翻譯項目", en: "THE GOVERNING PRINCIPLES OF ANCIENT CHINA", fr: "Les Principes de Gouvernance de la Chine Ancienne" },
+  { href: "project-translation", path: "/library/", eyebrow: "Global Translation Project", zh: "群書治要全球翻譯項目", en: "The Governing Principles of Ancient China", fr: "Les Principes de Gouvernance de la Chine Ancienne" },
   { href: "project-youth-peace", eyebrow: "Youth Peace Ambassador Programme", zh: "青少年和平大使計劃", en: "Youth Peace Ambassadors", fr: "Jeunes ambassadeurs de la paix" }
 ];
 

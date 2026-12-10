@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "@data/site";
+import { toGoverningPrinciplesTitleCase } from "@data/resources";
 import {
   libraryHubCopy,
   topicDisplaySubtitle,
@@ -20,7 +21,7 @@ function serializeCard(locale: Locale, topic: ResourceTopic) {
     status: topic.status,
     href: topic.status === "published" ? topicHref(locale, topic.slug) : "",
     type: topic.resourceType[locale],
-    title: topic.title[locale],
+    title: toGoverningPrinciplesTitleCase(topic.title[locale]),
     subtitle: topicDisplaySubtitle(locale, topic),
     summary: topic.summary[locale],
     coverImage: topic.coverImage,
