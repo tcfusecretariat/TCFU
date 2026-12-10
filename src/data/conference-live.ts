@@ -83,13 +83,8 @@ export type LivePageCopy = {
   collapseConceptNote: string;
   updatesTitle: string;
   updatesSubtitle: string;
-  filterAll: string;
-  filterDay1: string;
-  filterDay2: string;
-  filterHighlights: string;
   day1: string;
   day2: string;
-  photosEmpty: string;
   lightboxClose: string;
   lightboxPrevious: string;
   lightboxNext: string;
@@ -130,13 +125,8 @@ export const livePageCopy: Record<Locale, LivePageCopy> = {
     collapseConceptNote: "Collapse",
     updatesTitle: "Live Updates",
     updatesSubtitle: "Photos from the event, updated throughout the day.",
-    filterAll: "All",
-    filterDay1: "Day 1",
-    filterDay2: "Day 2",
-    filterHighlights: "Highlights",
     day1: "Day 1",
     day2: "Day 2",
-    photosEmpty: "Live photos will be added throughout the event.",
     lightboxClose: "Close photo",
     lightboxPrevious: "Previous photo",
     lightboxNext: "Next photo",
@@ -173,13 +163,8 @@ export const livePageCopy: Record<Locale, LivePageCopy> = {
     collapseConceptNote: "收合",
     updatesTitle: "即時更新",
     updatesSubtitle: "活動現場照片將於當日陸續更新。",
-    filterAll: "全部",
-    filterDay1: "第一天",
-    filterDay2: "第二天",
-    filterHighlights: "精選",
     day1: "第一天",
     day2: "第二天",
-    photosEmpty: "活動照片將於會議期間陸續上傳。",
     lightboxClose: "關閉照片",
     lightboxPrevious: "上一張",
     lightboxNext: "下一張",
@@ -218,13 +203,8 @@ export const livePageCopy: Record<Locale, LivePageCopy> = {
     collapseConceptNote: "Réduire",
     updatesTitle: "Actualités en direct",
     updatesSubtitle: "Photos de l'événement, mises à jour tout au long de la journée.",
-    filterAll: "Tout",
-    filterDay1: "Jour 1",
-    filterDay2: "Jour 2",
-    filterHighlights: "Temps forts",
     day1: "Jour 1",
     day2: "Jour 2",
-    photosEmpty: "Les photos seront ajoutées tout au long de l'événement.",
     lightboxClose: "Fermer la photo",
     lightboxPrevious: "Photo précédente",
     lightboxNext: "Photo suivante",

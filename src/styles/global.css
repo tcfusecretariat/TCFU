@@ -3591,10 +3591,6 @@ html[lang="zh-Hant"] .live-concept-toggle {
 }
 
 .live-updates-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 40px;
   margin-bottom: 28px;
 }
 
@@ -3606,44 +3602,6 @@ html[lang="zh-Hant"] .live-concept-toggle {
   margin: 0;
   color: var(--muted);
   font-size: clamp(15px, 1.3vw, 17px);
-}
-
-.live-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-}
-
-.live-filter {
-  padding: 4px 0 5px;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.live-filter[aria-pressed="true"] {
-  color: var(--ink);
-  border-bottom-color: var(--champagne-deep);
-}
-
-html[lang="zh-Hant"] .live-filter {
-  font-size: 16px;
-  letter-spacing: 0.06em;
-  text-transform: none;
-}
-
-.live-updates-empty {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: clamp(16px, 1.4vw, 18px);
-  font-style: italic;
 }
 
 .live-photo-grid {
@@ -3837,11 +3795,6 @@ html[lang="zh-Hant"] .live-photo-time {
 
   .live-hero img {
     max-height: 42vh;
-  }
-
-  .live-updates-head {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }
 

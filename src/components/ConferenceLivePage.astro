@@ -132,18 +132,10 @@ const photoPayload = photos.map((photo) => ({
           <h2 id="live-updates-heading">{t.updatesTitle}</h2>
           <p class="live-updates-subtitle">{t.updatesSubtitle}</p>
         </div>
-        <div class="live-filters" role="group" aria-label={t.updatesTitle}>
-          <button type="button" class="live-filter" data-live-filter="all" aria-pressed="true">{t.filterAll}</button>
-          <button type="button" class="live-filter" data-live-filter="day1" aria-pressed="false">{t.filterDay1}</button>
-          <button type="button" class="live-filter" data-live-filter="day2" aria-pressed="false">{t.filterDay2}</button>
-          <button type="button" class="live-filter" data-live-filter="highlights" aria-pressed="false">{t.filterHighlights}</button>
-        </div>
       </div>
 
       {
-        photos.length === 0 ? (
-          <p class="live-updates-empty">{t.photosEmpty}</p>
-        ) : (
+        photos.length > 0 && (
           <ul class="live-photo-grid" data-live-photo-grid>
             {photos.map((photo) => {
               const time = formatLivePhotoTime(photo.takenAt, locale);
@@ -229,28 +221,6 @@ const photoPayload = photos.map((photo) => ({
   }
 
   const photos = Array.isArray(photoPayload) ? photoPayload : [];
-  const filters = document.querySelectorAll("[data-live-filter]");
-  const items = document.querySelectorAll("[data-live-photo]");
-
-  function applyFilter(filter) {
-    filters.forEach((button) => {
-      button.setAttribute("aria-pressed", button.getAttribute("data-live-filter") === filter ? "true" : "false");
-    });
-    items.forEach((item) => {
-      const day = item.getAttribute("data-day");
-      const highlight = item.getAttribute("data-highlight") === "true";
-      const visible =
-        filter === "all" ||
-        (filter === "day1" && day === "1") ||
-        (filter === "day2" && day === "2") ||
-        (filter === "highlights" && highlight);
-      item.hidden = !visible;
-    });
-  }
-
-  filters.forEach((button) => {
-    button.addEventListener("click", () => applyFilter(button.getAttribute("data-live-filter") || "all"));
-  });
 
   const lightbox = document.querySelector("[data-live-lightbox]");
   const lightboxImage = document.querySelector("[data-lightbox-image]");
@@ -265,10 +235,7 @@ const photoPayload = photos.map((photo) => ({
   }
 
   function visiblePhotos() {
-    const visibleIds = [...items]
-      .filter((item) => !item.hidden)
-      .map((item) => item.getAttribute("data-id"));
-    return photos.filter((photo) => visibleIds.includes(photo.id));
+    return photos;
   }
 
   function shareUrl(id) {
