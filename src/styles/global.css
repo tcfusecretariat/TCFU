@@ -3400,7 +3400,8 @@ html[lang="zh-Hant"] .news-article-page .portable-body p.news-article-sources {
 .live-resources h2,
 .live-programme h2,
 .live-concept h2,
-.live-updates h2 {
+.live-updates h2,
+.live-videos h2 {
   margin: 0 0 16px;
   color: var(--ink);
   font-size: clamp(22px, 2vw, 28px);
@@ -3639,6 +3640,48 @@ html[lang="zh-Hant"] .live-concept-toggle {
   object-fit: cover;
 }
 
+.live-videos {
+  margin-top: clamp(48px, 6vw, 72px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+
+.live-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-video-embed {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--ivory-deep);
+}
+
+.live-video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.live-video-title {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-size: clamp(16px, 1.4vw, 18px);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: pretty;
+}
+
 .live-lightbox {
   position: relative;
   width: min(920px, calc(100vw - 32px));
@@ -3730,8 +3773,9 @@ html[lang="zh-Hant"] .live-concept-toggle {
 }
 
 @media (max-width: 900px) {
-  .live-photo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .live-photo-grid,
+  .live-video-grid {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -6,6 +6,55 @@ export const LIVE_PAGE_SLUG = "live";
 
 export const UNESCO_LIVESTREAM_URL = "http://webcast.unesco.org/events/2026-10-WFB/";
 
+export type LiveVideo = {
+  id: string;
+  title: Record<Locale, string>;
+};
+
+/** Latest five forum videos from the Foundation YouTube channel. */
+export const liveVideos: LiveVideo[] = [
+  {
+    id: "Bm6RJ9azQ_0",
+    title: {
+      zh: "2026 世界和平論壇：啟動核心源動力",
+      en: "2026 IPC Igniting the Vital Spark of the Heart",
+      fr: "CIP 2026 : Réveiller l'élan vital du cœur"
+    }
+  },
+  {
+    id: "M1aPz9G3I3w",
+    title: {
+      zh: "2026 世界和平論壇：傳統文化教育",
+      en: "2026 IPC Traditional Culture Education",
+      fr: "CIP 2026 : Éducation à la culture traditionnelle"
+    }
+  },
+  {
+    id: "PMw44enIwqg",
+    title: {
+      zh: "2026 世界和平論壇：傳統文化教育——涵養青年心靈",
+      en: "2026 IPC Traditional Culture Education: Nurturing the Young People’s Minds",
+      fr: "CIP 2026 : Éducation à la culture traditionnelle — nourrir l'esprit des jeunes"
+    }
+  },
+  {
+    id: "gvo4SWEty0w",
+    title: {
+      zh: "2026 世界和平論壇：傳統文化對青少年幸福的重要性",
+      en: "2026 IPC The Importance of Traditional Culture for Youth Well-being",
+      fr: "CIP 2026 : L'importance de la culture traditionnelle pour le bien-être des jeunes"
+    }
+  },
+  {
+    id: "SY-Kq_dt17A",
+    title: {
+      zh: "2026 世界和平論壇開幕式：啟動核心源動力",
+      en: "2026 International Conference on Peace: Igniting the Vital Spark of the Heart Opening",
+      fr: "CIP 2026 : Ouverture — Réveiller l'élan vital du cœur"
+    }
+  }
+];
+
 export const CONFERENCE_LIVE_ASSETS = {
   heroImage: "/assets/live/unesco-headquarters-conference-hall.jpg",
   conceptNotePdf: {
@@ -83,6 +132,7 @@ export type LivePageCopy = {
   collapseConceptNote: string;
   updatesTitle: string;
   updatesSubtitle: string;
+  videosTitle: string;
   day1: string;
   day2: string;
   lightboxClose: string;
@@ -125,6 +175,7 @@ export const livePageCopy: Record<Locale, LivePageCopy> = {
     collapseConceptNote: "Collapse",
     updatesTitle: "Live Updates",
     updatesSubtitle: "Photos from the event, updated throughout the day.",
+    videosTitle: "Forum videos",
     day1: "Day 1",
     day2: "Day 2",
     lightboxClose: "Close photo",
@@ -163,6 +214,7 @@ export const livePageCopy: Record<Locale, LivePageCopy> = {
     collapseConceptNote: "收合",
     updatesTitle: "即時更新",
     updatesSubtitle: "活動現場照片將於當日陸續更新。",
+    videosTitle: "論壇影片",
     day1: "第一天",
     day2: "第二天",
     lightboxClose: "關閉照片",
@@ -203,6 +255,7 @@ export const livePageCopy: Record<Locale, LivePageCopy> = {
     collapseConceptNote: "Réduire",
     updatesTitle: "Actualités en direct",
     updatesSubtitle: "Photos de l'événement, mises à jour tout au long de la journée.",
+    videosTitle: "Vidéos du forum",
     day1: "Jour 1",
     day2: "Jour 2",
     lightboxClose: "Fermer la photo",

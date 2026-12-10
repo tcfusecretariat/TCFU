@@ -5,7 +5,8 @@ import {
   UNESCO_LIVESTREAM_URL,
   getLiveConceptNoteBody,
   getLiveDownloads,
-  livePageCopy
+  livePageCopy,
+  liveVideos
 } from "@data/conference-live";
 import { getLivePhotos } from "@data/live-updates";
 import type { Locale } from "@data/site";
@@ -165,6 +166,27 @@ const photoPayload = photos.map((photo) => ({
           </ul>
         )
       }
+    </section>
+
+    <section class="live-videos" aria-labelledby="live-videos-heading">
+      <h2 id="live-videos-heading">{t.videosTitle}</h2>
+      <ul class="live-video-grid">
+        {liveVideos.map((video) => (
+          <li>
+            <div class="live-video-embed">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                title={video.title[locale]}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+            <p class="live-video-title">{video.title[locale]}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   </article>
 </div>
